@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keluar - Admin Toko Pakaian</title>
+    <link rel="stylesheet" href="style-dashboard.css">
+    
+    <style>
+        /* CSS Khusus untuk Halaman Keluar */
+        .logout-box {
+            background-color: var(--color-card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 100px auto; /* Memposisikan box di tengah halaman */
+            text-align: center;
+        }
+        
+        .logout-box h2 {
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .logout-box p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        
+        .btn-keluar {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+            margin: 0 10px;
+        }
+        
+        .btn-keluar:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-batal {
+            background-color: #ecf0f1;
+            color: var(--color-secondary);
+            padding: 10px 25px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 10px;
+        }
+        
+        .btn-batal:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Karena ini halaman tunggal, kita hapus sidebar dan hanya tampilkan konten */
+        .dashboard-container {
+            display: block; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="logout-box">
+        <h2>🚪 Konfirmasi Keluar</h2>
+        <p>Apakah Anda yakin ingin mengakhiri sesi dan keluar dari Dashboard Admin?</p>
+        
+        <form action="proses-logout.php" method="POST" style="display: inline;">
+            <button type="submit" class="btn-keluar">Ya, Keluar</button>
+        </form>
+        
+        <a href

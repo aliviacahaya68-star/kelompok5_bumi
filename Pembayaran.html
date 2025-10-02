@@ -1,0 +1,70 @@
+<div id="tab-pembayaran" class="settings-content-tab">
+    <h2>Pengaturan Pembayaran</h2>
+    <p>Kelola metode pembayaran yang tersedia di checkout toko Anda.</p>
+
+    <div class="form-group">
+        <h3>Transfer Bank Manual</h3>
+        <p>Aktifkan dan kelola detail rekening bank yang dapat dipilih pelanggan saat checkout.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aktif</th>
+                    <th>Nama Bank</th>
+                    <th>No. Rekening</th>
+                    <th>Atas Nama</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" name="rek_bca_aktif" checked></td>
+                    <td>BCA</td>
+                    <td>123-456-7890</td>
+                    <td>Fashion XYZ Store</td>
+                    <td>
+                        <button type="button" class="btn-edit">Edit</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="rek_mandiri_aktif"></td>
+                    <td>Mandiri</td>
+                    <td>098-765-4321</td>
+                    <td>Fashion XYZ Store</td>
+                    <td>
+                        <button type="button" class="btn-edit">Edit</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="button" class="btn-add-product btn-add-rekening">
+            + Tambah Rekening Baru
+        </button>
+    </div>
+
+    <div class="form-group" style="background-color: #f9f9f9;">
+        <h3>Integrasi Payment Gateway</h3>
+        <p>Hubungkan dengan layanan pembayaran untuk verifikasi transaksi otomatis (Kartu Kredit, E-Wallet, Virtual Account).</p>
+
+        <label>
+            <input type="checkbox" id="midtrans_aktif" name="midtrans_aktif">
+            Aktifkan Midtrans Payment Gateway
+        </label>
+        
+        <div style="margin-top: 15px;">
+            <label for="midtrans-api">Midtrans Server Key</label>
+            <input type="text" id="midtrans-api" name="midtrans_api" placeholder="Masukkan Server Key Midtrans Anda">
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <label>
+                <input type="checkbox" id="gopay_aktif" name="gopay_aktif">
+                Aktifkan GoPay (via Midtrans/Pihak Lain)
+            </label>
+            <br>
+            <label>
+                <input type="checkbox" id="cc_aktif" name="cc_aktif">
+                Aktifkan Pembayaran Kartu Kredit/Debit
+            </label>
+        </div>

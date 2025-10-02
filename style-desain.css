@@ -1,0 +1,156 @@
+/* CSS for Desain&Tema.html - Pengaturan Desain & Tema Toko */
+
+/* Root variables for colors and fonts - can override if needed */
+:root {
+    --color-primary: #E74C3C;
+    --color-secondary: #34495e;
+    --color-background: #f9f9f9;
+    --color-text: #2c3e50;
+    --color-border: #ccc;
+    --color-accent: #a87f58;
+    --font-family-base: 'Poppins', sans-serif;
+    --border-radius: 6px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 20px;
+}
+
+#tab-desain {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#tab-desain h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+#tab-desain p {
+    font-size: 1em;
+    color: #7f8c8d;
+    margin-bottom: 25px;
+}
+
+/* Form group styling */
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group h3 {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-secondary);
+}
+
+/* Color inputs */
+input[type="color"] {
+    width: 100px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+input[type="color"]:hover {
+    border-color: var(--color-primary);
+}
+
+/* Text span for color code */
+.form-group span {
+    margin-left: 15px;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+/* File inputs */
+input[type="file"] {
+    display: block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+}
+
+input[type="file"]:hover {
+    border-color: var(--color-primary);
+}
+
+/* Small text under inputs */
+small {
+    display: block;
+    margin-top: 5px;
+    color: #7f8c8d;
+    font-size: 0.85em;
+}
+
+/* Logo image preview */
+.form-group img {
+    max-height: 50px;
+    border: 1px solid #eee;
+    padding: 5px;
+    border-radius: var(--border-radius);
+    display: block;
+    margin-top: 8px;
+}
+
+/* Select dropdown */
+select {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+/* Clear floats */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    #tab-desain {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    input[type="color"], input[type="file"], select {
+        max-width: 100%;
+    }
+}

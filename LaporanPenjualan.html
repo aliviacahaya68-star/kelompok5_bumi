@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan - Admin Toko Pakaian</title>
+    <link rel="stylesheet" href="style-dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="text-align: center; color: var(--color-primary); padding-bottom: 15px;">🛍️ Toko Admin</h2>
+        <a href="dashboard.html">🏠 Dashboard Utama</a>
+        <a href="ManejemenProduk.html">👕 Manajemen Produk</a>
+        <a href="DaftarPesanan.html">📦 Daftar Pesanan</a>
+        <a href="LaporanPenjualan.html" class="active">💰 Laporan Penjualan</a>
+        <a href="Pelanggan.html">👥 Pelanggan</a>
+        <a href="Pengaturan.html">⚙️ Pengaturan</a>
+        <a href="keluar.html">🚪 Keluar</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h1>Laporan Penjualan & Performa</h1>
+            <div>
+                <select style="padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-right: 10px;">
+                    <option>Bulan Ini</option>
+                    <option>7 Hari Terakhir</option>
+                    <option>Tahun Lalu</option>
+                </select>
+                <button onclick="alert('Unduh Laporan PDF')">
+                    ⬇️ Cetak/Export Laporan
+                </button>
+            </div>
+        </header>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Total Pendapatan Bersih</h3>
+                <p style="color: #27ae60;">Rp 45.800.000</p>
+            </div>
+            <div class="card">
+                <h3>Rata-rata Nilai Pesanan (AOV)</h3>
+                <p>Rp 315.000</p>
+            </div>
+            <div class="card">
+                <h3>Unit Terjual</h3>
+                <p>950 Pcs</p>
+            </div>
+            <div class="card">
+                <h3>Tingkat Konversi</h3>
+                <p>3.2%</p>
+            </div>
+        </div>
+
+        <div class="chart-area" style="margin-top: 20px;">
+            <h2>Grafik Penjualan Bulanan</h2>
+            <canvas id="salesChart" width="400" height="200"></canvas>

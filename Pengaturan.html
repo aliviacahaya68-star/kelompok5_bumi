@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Toko - Admin Toko Pakaian</title>
+    <link rel="stylesheet" href="style-dashboard.css">
+    <link rel="stylesheet" href="style-pengiriman.css">
+    <link rel="stylesheet" href="style-pembayaran.css">
+    <link rel="stylesheet" href="style-desain.css">
+    
+    <style>
+        /* CSS Tambahan untuk Tampilan Form Pengaturan */
+        .settings-container {
+            background-color: var(--color-card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .settings-nav {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .settings-nav button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #7f8c8d;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-bottom 0.2s;
+            margin-right: 10px;
+        }
+        
+        .settings-nav button.active {
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #f0f0f0;
+            border-radius: 5px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-secondary);
+        }
+
+        .form-group input[type="text"], 
+        .form-group input[type="email"], 
+        .form-group input[type="number"], 
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+        
+        .save-button {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            float: right;
+            transition: background-color 0.2s;
+        }
+        .save-button:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Menyembunyikan konten tab yang tidak aktif (Akan diatur oleh JavaScript) */
+        .settings-content-tab {
+            display: none; 
+        }
+        .settings-content-tab.active {
+            display: block;
+        }
+        
+    </style>
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.settings-content-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show the selected tab
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Update active button
+            const buttons = document.querySelectorAll('.settings-nav button');
+            buttons.forEach(button => button.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="text-align: center; color: var(--color-primary); padding-bottom: 15px;">🛍️ Toko Admin</h2>
+        <a href="dashboard.html">🏠 Dashboard Utama</a>
+        <a href="produk.html">👕 Manajemen Produk</a>
+        <a href="pesanan.html">📦 Daftar Pesanan</a>
+        <a href="LaporanPenjualan.html">💰 Laporan Penjualan</a>
+        <a href="pelanggan.html">👥 Pelanggan</a>
+        <a href="pengaturan.html" class="active">⚙️ Pengaturan</a>
+        <a href="keluar.html">🚪 Keluar</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h1>Pengaturan Toko Pakaian</h1>
+        </header>
+        
+        <div class="settings-container">
+            
+            <div class="settings-nav">
+                <button class="active" onclick="showTab('tab-umum')">Umum</button>
+                <button class="active" onclick="showTab('tab-pengiriman')">Pengiriman</button>
+                <button class="active" onclick="showTab('tab-pembayaran')">Pembayaran</button>
+                <button onclick="showTab('tab-desain')">Desain & Tema</button>
+            </div>
+
+            <form action="#" method="POST">
+                
+                <div id="tab-umum" class="settings-content-tab active">
+                    <h2>Pengaturan Umum Toko</h2>
+                    <p style="margin-bottom: 20px; color: #7f8c8d;">Informasi dasar toko Anda.</p>
+                    
+                    <div class="form-group">
+                        <label for="nama-toko">Nama Toko</label>
+                        <input type="text" id="nama-toko" name="nama_toko" value="Fashion XYZ Store">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email-toko">Email Kontak</label>
+                        <input type="email" id="email-toko" name="email_toko" value="admin@fashionxyz.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="alamat-toko">Alamat Kantor/Gudang Utama</label>
+                        <textarea id="alamat-toko" name="alamat_toko" rows="3">Jalan Merdeka No. 10, Jakarta Pusat</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zona-waktu">Zona Waktu Default</label>
+                        <select id="zona-waktu" name="zona_waktu">
+                            <option value="WIB" selected>WIB (Waktu Indonesia Barat)</option>
+                            <option value="WITA">WITA (Waktu Indonesia Tengah)</option>
+                            <option value="WIT">WIT (Waktu Indonesia Timur)</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="tab-pengiriman" class="settings-content-tab">
+                    <h2>Pengaturan Pengiriman (Shipping)</h2>
+                    <p style="margin-bottom: 20px; color: #7f8c8d;">Konfigurasi zona, tarif, dan layanan pengiriman untuk toko Anda.</p>
+
+                    <div class="form-group">
+                        <h3>Tarif Dasar & Gratis Ongkir</h3>
+
+                        <label>
+                            <input type="checkbox" id="aktif-flat" name="aktif_flat" checked>
+                            Aktifkan tarif pengiriman tetap (Flat Rate)
+                        </label>
+
+                        <div style="margin-top: 15px;">
+                            <label for="biaya-flat">Biaya Pengiriman Flat Rate (Default)</label>
+                            <input type="number" id="biaya-flat" name="biaya_flat" value="20000" min="0" placeholder="Contoh: 20000">
+                            <small style="color: #7f8c8d;">Masukkan biaya default jika tidak ada tarif zona yang cocok.</small>
+                        </div>
+
+                        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                            <label for="min-gratis">Minimal Belanja Gratis Ongkir (Rp)</label>
+                            <input type="number" id="min-gratis" name="min_gratis" value="500000" min="0" placeholder="Contoh: 500000">
+                            <small style="color: #7f8c8d;">Biarkan kosong atau 0 jika tidak ada promo gratis ongkir.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Zona Pengiriman</h3>
+                        <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px;">Atur tarif khusus berdasarkan wilayah atau zona.</p>
+
+                        <table style="font-size: 0.9em;">
+                            <thead>
+                                <tr>
+                                    <th>Zona</th>
+                                    <th>Wilayah Termasuk</th>
+                                    <th>Metode Tersedia</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lokal Jakarta</td>
+                                    <td>DKI Jakarta</td>
+                                    <td>GoSend, Flat Rate</td>
+                                    <td>
+                                        <button type="button" class="btn-edit" style="padding: 5px 10px;">Kelola</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jawa Barat</td>
+                                    <td>Jawa Barat (Bandung, Bogor, dst)</td>
+                                    <td>JNE, TIKI</td>
+                                    <td>
+                                        <button type="button" class="btn-edit" style="padding: 5px 10px;">Kelola</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Luar Jawa</td>
+                                    <td>Sumatra, Kalimantan, dst.</td>
+                                    <td>JNE Reguler</td>
+                                    <td>
+                                        <button type="button" class="btn-edit" style="padding: 5px 10px;">Kelola</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <button type="button" class="btn-add-product" style="margin-top: 15px; background-color: #3498db !important;">
+                            + Tambah Zona Baru
+                        </button>
+                    </div>
+
+                    <div class="form-group" style="background-color: #f9f9f9;">
+                        <h3>Integrasi Layanan Kurir</h3>
+                        <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px;">Hubungkan dengan API kurir pihak ketiga untuk perhitungan ongkir real-time.</p>
+
+                        <label for="api-key-kurir">API Key Layanan Pengiriman</label>
+                        <input type="text" id="api-key-kurir" name="api_key_kurir" value="XXXXXXXX-YYYY-ZZZZZ" placeholder="Masukkan API Key Anda">
+
+                        <div style="margin-top: 15px;">
+                             <button type="button" class="btn-edit" style="background-color: #2ecc71;">Test Koneksi</button>
+                             <small style="margin-left: 10px; color: #2ecc71;">Status: Terhubung</small>
+                        </div>
+                    </div>
+
+                    <div style="clear: both; padding-top: 20px;">
+                    </div>
+                </div>
+
+                <div id="tab-pembayaran" class="settings-content-tab">
+                    <h2>Pengaturan Pembayaran</h2>
+                    <p>Kelola metode pembayaran yang tersedia di checkout toko Anda.</p>
+
+                    <div class="form-group">
+                        <h3>Transfer Bank Manual</h3>
+                        <p>Aktifkan dan kelola detail rekening bank yang dapat dipilih pelanggan saat checkout.</p>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Aktif</th>
+                                    <th>Nama Bank</th>
+                                    <th>No. Rekening</th>
+                                    <th>Atas Nama</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox" name="rek_bca_aktif" checked></td>
+                                    <td>BCA</td>
+                                    <td>123-456-7890</td>
+                                    <td>Fashion XYZ Store</td>
+                                    <td>
+                                        <button type="button" class="btn-edit">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" name="rek_mandiri_aktif"></td>
+                                    <td>Mandiri</td>
+                                    <td>098-765-4321</td>
+                                    <td>Fashion XYZ Store</td>
+                                    <td>
+                                        <button type="button" class="btn-edit">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <button type="button" class="btn-add-product btn-add-rekening">
+                            + Tambah Rekening Baru
+                        </button>
+                    </div>
+
+                    <div class="form-group" style="background-color: #f9f9f9;">
+                        <h3>Integrasi Payment Gateway</h3>
+                        <p>Hubungkan dengan layanan pembayaran untuk verifikasi transaksi otomatis (Kartu Kredit, E-Wallet, Virtual Account).</p>
+
+                        <label>
+                            <input type="checkbox" id="midtrans_aktif" name="midtrans_aktif">
+                            Aktifkan Midtrans Payment Gateway
+                        </label>
+
+                        <div style="margin-top: 15px;">
+                            <label for="midtrans-api">Midtrans Server Key</label>
+                            <input type="text" id="midtrans-api" name="midtrans_api" placeholder="Masukkan Server Key Midtrans Anda">
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <label>
+                                <input type="checkbox" id="gopay_aktif" name="gopay_aktif">
+                                Aktifkan GoPay (via Midtrans/Pihak Lain)
+                            </label>
+                            <br>
+                            <label>
+                                <input type="checkbox" id="cc_aktif" name="cc_aktif">
+                                Aktifkan Pembayaran Kartu Kredit/Debit
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-desain" class="settings-content-tab">
+                    <h2>Pengaturan Desain & Tema Toko</h2>
+                    <p>Kelola tampilan visual utama toko online Anda.</p>
+
+                    <div class="form-group">
+                        <h3>Warna Brand (Aksen)</h3>
+                        <p>Warna ini akan digunakan pada tombol, tautan, dan elemen penting lainnya.</p>
+
+                        <label for="color-primary">Warna Utama (Primary Color)</label>
+                        <input type="color" id="color-primary" name="color_primary" value="#E74C3C">
+                        <span>Kode Saat Ini: #E74C3C</span>
+
+                        <div>
+                            <label for="color-secondary">Warna Sekunder</label>
+                            <input type="color" id="color-secondary" name="color_secondary" value="#34495e">
+                            <span>Kode Saat Ini: #34495E</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Logo Toko</h3>
+
+                        <div>
+                            <label>Logo Saat Ini:</label>
+                            <img src="placeholder-logo.png" alt="Logo Toko">
+                        </div>
+
+                        <label for="logo-upload">Unggah Logo Baru (.png, .svg)</label>
+                        <input type="file" id="logo-upload" name="logo_upload" accept=".png, .svg, .jpg">
+                        <small>Ukuran maksimal 500kb. Disarankan format PNG transparan.</small>
+
+                        <div>
+                             <label for="favicon-upload">Unggah Favicon (Ikon Browser)</label>
+                             <input type="file" id="favicon-upload" name="favicon_upload" accept=".ico, .png">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Pengaturan Font</h3>
+                        <label for="font-choice">Pilih Font Utama</label>
+                        <select id="font-choice" name="font_choice">
+                            <option value="Roboto" selected>Roboto (Default)</option>
+                            <option value="Poppins">Poppins</option>
+                            <option value="Lato">Lato</option>
+                            <option value="Montserrat">Montserrat</option>
+                        </select>
+                        <small>Pilihan font dari Google Fonts.</small>
+                    </div>
+
+                    <div class="clearfix">
+                        </div>
+                </div>

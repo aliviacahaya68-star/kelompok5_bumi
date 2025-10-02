@@ -1,0 +1,200 @@
+/* ====================================
+   COMPLETE CSS STYLES FOR FRONTEND AKDEMIK PROJECT
+   Combined from all CSS files for neat and elegant design
+   ==================================== */
+
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Root Variables - Global Brand Colors and Fonts */
+:root {
+    /* Main Site Colors */
+    --primary-color: #ff6b9d; /* Fashion pink */
+    --secondary-color: #ffe6f0; /* Light pink background */
+    --accent-color: #a87f58; /* Gold accent */
+    --text-color: #333;
+    --light-text-color: #fff;
+    --background-color: #fff;
+    --border-color: #eee;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+
+    /* Dashboard Colors */
+    --color-primary: #E74C3C;        /* Red Brand/Accent */
+    --color-secondary: #34495e;      /* Dark Text/Title */
+    --color-background: #f4f7f9;     /* Dashboard Background */
+    --color-sidebar: #2c3e50;        /* Dark Sidebar */
+    --color-text-light: #ecf0f1;     /* Light Text */
+    --color-card-bg: #ffffff;        /* Card Background */
+    --font-stack: 'Poppins', 'Roboto', 'Helvetica Neue', sans-serif;
+
+    /* Additional for Settings */
+    --color-border: #ccc;
+}
+
+/* Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.logo h1 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+nav ul {
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+.ikon-pengguna span {
+    margin-left: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.ikon-pengguna span:hover {
+    color: var(--primary-color);
+}
+
+/* Main */
+main {
+    flex: 1;
+}
+
+/* Hero Section */
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('gambar/latar-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    color: var(--light-text-color);
+}
+
+.konten-hero {
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: var(--border-radius);
+}
+
+.konten-hero h2 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.konten-hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.tombol-belanja {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    border: 2px solid var(--primary-color);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.tombol-belanja:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Sections */
+section {
+    padding: 60px 50px;
+    text-align: center;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0 50px;
+}
+
+/* Produk Unggulan */
+.unggulan h2 {
+    margin-bottom: 40px;
+}

@@ -1,0 +1,52 @@
+<div id="tab-desain" class="settings-content-tab">
+    <h2>Pengaturan Desain & Tema Toko</h2>
+    <p>Kelola tampilan visual utama toko online Anda.</p>
+
+    <div class="form-group">
+        <h3>Warna Brand (Aksen)</h3>
+        <p>Warna ini akan digunakan pada tombol, tautan, dan elemen penting lainnya.</p>
+
+        <label for="color-primary">Warna Utama (Primary Color)</label>
+        <input type="color" id="color-primary" name="color_primary" value="#E74C3C">
+        <span>Kode Saat Ini: #E74C3C</span>
+
+        <div>
+            <label for="color-secondary">Warna Sekunder</label>
+            <input type="color" id="color-secondary" name="color_secondary" value="#34495e">
+            <span>Kode Saat Ini: #34495E</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <h3>Logo Toko</h3>
+
+        <div>
+            <label>Logo Saat Ini:</label>
+            <img src="placeholder-logo.png" alt="Logo Toko">
+        </div>
+
+        <label for="logo-upload">Unggah Logo Baru (.png, .svg)</label>
+        <input type="file" id="logo-upload" name="logo_upload" accept=".png, .svg, .jpg">
+        <small>Ukuran maksimal 500kb. Disarankan format PNG transparan.</small>
+
+        <div>
+             <label for="favicon-upload">Unggah Favicon (Ikon Browser)</label>
+             <input type="file" id="favicon-upload" name="favicon_upload" accept=".ico, .png">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <h3>Pengaturan Font</h3>
+        <label for="font-choice">Pilih Font Utama</label>
+        <select id="font-choice" name="font_choice">
+            <option value="Roboto" selected>Roboto (Default)</option>
+            <option value="Poppins">Poppins</option>
+            <option value="Lato">Lato</option>
+            <option value="Montserrat">Montserrat</option>
+        </select>
+        <small>Pilihan font dari Google Fonts.</small>
+    </div>
+
+    <div class="clearfix">
+        </div>
+</div>

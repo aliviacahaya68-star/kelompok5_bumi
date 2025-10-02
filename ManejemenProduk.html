@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Produk - Admin Toko Pakaian</title>
+    <link rel="stylesheet" href="style-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="text-align: center; color: var(--color-primary); padding-bottom: 15px;">🛍️ Toko Admin</h2>
+        <a href="dashboard.html">🏠 Dashboard Utama</a>
+        <a href="ManejemenProduk.html" class="active">👕 Manajemen Produk</a>
+        <a href="DaftarPesanan.html">📦 Daftar Pesanan</a>
+        <a href="LaporanPenjualan.html">💰 Laporan Penjualan</a>
+        <a href="Pelanggan.html">👥 Pelanggan</a>
+        <a href="Pengaturan.html">⚙️ Pengaturan</a>
+        <a href="keluar.html">🚪 Keluar</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h1>Manajemen Produk Pakaian</h1>
+            <div>
+                <button class="btn-add-product" onclick="alert('Buka Form Tambah Produk')">
+                    + Tambah Produk Baru
+                </button>
+            </div>
+        </header>
+        
+        <div class="filter-bar" style="display: flex; gap: 15px; margin-bottom: 20px;">
+            <input type="text" placeholder="Cari Nama/SKU Produk..." 
+                   style="flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+            <select style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                <option>Filter Kategori</option>
+                <option>Kaos</option>
+                <option>Kemeja</option>
+                <option>Celana</option>
+            </select>
+        </div>
+
+        <div class="table-data">
+            <h2>Daftar Semua Produk (150 Item)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Gambar</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Stok</th>
+                        <th>Harga Jual</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>P001</td>
+                        <td><img src="placeholder-kaos.jpg" alt="Kaos Basic" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;"></td>
+                        <td>Kaos Basic Katun Pria</td>
+                        <td>Kaos</td>
+                        <td><span class="stock-available">50</span></td>
+                        <td>Rp 99.000</td>
+                        <td><span class="status status-lunas">✅ Aktif</span></td>
+                        <td>
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P002</td>
+                        <td><img src="placeholder-kemeja.jpg" alt="Kemeja Denim" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;"></td>
+                        <td>Kemeja Denim Lengan Panjang</td>
+                        <td>Kemeja</td>
+                        <td><span class="stock-low">12</span></td>
+                        <td>Rp 185.000</td>
+                        <td><span class="status status-lunas">✅ Aktif</span></td>
+                        <td>
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P003</td>
+                        <td><img src="placeholder-celana.jpg" alt="Celana Jogger" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;"></td>
+                        <td>Celana Jogger Premium Wanita</td>
+                        <td>Celana</td>
+                        <td><span class="stock-out">0</span></td>
+                        <td>Rp 250.000</td>
+                        <td><span class="status status-menunggu">⏸️ Nonaktif</span></td>
+                        <td>
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                    </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button style="padding: 8px 15px; border: 1px solid #ccc; background-color: white;">&laquo; Sebelumnya</button>
+            <span style="padding: 8px 15px;">Halaman 1 dari 15</span>
+            <button style="padding: 8px 15px; border: 1px solid #ccc; background-color: white;">Berikutnya &raquo;</button>
+        </div>
+
+        <footer>
+            <p style="text-align: center; font-size: 0.8em; color: #7f8c8d; margin-top: 40px;">© 2025 Manajemen Produk Toko Pakaian Anda</p>
+        </footer>
+    </main>
+</div>
+
+</body>
+</html>
